@@ -1,0 +1,74 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=0.46cm,y=1cm,font=\small]
+
+  % Legend
+  \filldraw[fill=black!13,draw=black!55,line width=0.35pt]
+      (0,4.53) rectangle (0.75,4.70);
+  \node[anchor=west,font=\scriptsize]
+      at (1.0,4.615) {Training observations};
+
+  \filldraw[fill=cyan!32!blue!14,
+            draw=blue!65!black,line width=0.35pt]
+      (9.25,4.53) rectangle (10,4.70);
+  \node[anchor=west,font=\scriptsize]
+      at (10.25,4.615) {Validation observations};
+
+  % Validation-origin guides
+  \foreach \x in {8,11,14,17} {
+    \draw[densely dotted,black!22,line width=0.4pt]
+      (\x,0.47) -- (\x,3.99);
+  }
+
+  % Expanding training windows and validation blocks
+  \foreach \k/\endtrain/\y in
+      {1/8/3.4,2/11/2.6,3/14/1.8,4/17/1.0} {
+
+    \pgfmathsetmacro{\endval}{\endtrain+3}
+
+    \node[anchor=east,font=\small]
+        at (-0.45,{\y+0.23}) {$k=\k$};
+
+    \filldraw[fill=black!13,draw=black!50,
+              line width=0.45pt]
+        (0,\y) rectangle (\endtrain,{\y+0.46});
+
+    \filldraw[fill=cyan!32!blue!14,
+              draw=blue!65!black,line width=0.55pt]
+        (\endtrain,\y) rectangle (\endval,{\y+0.46});
+
+    \foreach \j in {1,2} {
+      \pgfmathsetmacro{\subx}{\endtrain+\j}
+      \draw[blue!55!black,line width=0.35pt]
+        (\subx,\y) -- (\subx,{\y+0.46});
+    }
+  }
+
+  % Forecast horizon
+  \draw[{Latex[length=2.3mm]}-{Latex[length=2.3mm]},
+        line width=0.6pt]
+      (8,4.08) -- (11,4.08);
+  \node[above=1pt,font=\scriptsize]
+      at (9.5,4.08) {$h=3$};
+
+  % Shared time axis
+  \draw[-{Latex[length=2.2mm]},
+        black!75,line width=0.6pt]
+      (0,0.52) -- (21.2,0.52);
+
+  \foreach \x/\lbl in
+      {8/{\tau_1},11/{\tau_2},14/{\tau_3},
+       17/{\tau_4},20/{T}} {
+    \draw[black!75,line width=0.5pt]
+      (\x,0.43) -- (\x,0.61);
+    \node[below=4pt,font=\scriptsize]
+      at (\x,0.43) {$\lbl$};
+  }
+
+  \node[right,font=\scriptsize]
+      at (21.2,0.52) {time};
+
+\end{tikzpicture}
+\end{document}

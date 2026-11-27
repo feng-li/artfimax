@@ -1,0 +1,17 @@
+prune tests
+prune examples
+prune docs
+prune output
+prune build
+prune experiments
+prune data
+include README.md
+include data/README.md data/prepare_application_data.py
+include data/electricity/README.md data/electricity/data.csv
+include data/m5/README.md data/m5/data.parquet data/m5/m5_feature_engineering.py
+include experiments/README.md experiments/__init__.py
+include experiments/m5.py experiments/electricity.py
+include experiments/manuscript_figures.py experiments/plot_m5_relative_improvements.py
+include experiments/figures/validation_windows.tex experiments/figures/electricity_order_selection.tex
+include experiments/results/*.csv
+global-exclude __pycache__ *.py[cod]

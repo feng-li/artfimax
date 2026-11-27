@@ -1,0 +1,37 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Machine-specific configuration and local planning
+/.envrc
+/.qoder/
+/.codex/
+/.agents/
+/.aws/
+/IMPLEMENTATION_PLAN.md
+
+# The manuscript is maintained in its own checkout.
+/docs/
+
+# Paper outputs, scratch experiments and archived fitting helpers
+/output/
+/examples/
+/experiments/_support/
+
+# Original data and intermediate products. The prepared panels are versioned.
+/data/benchmark*/
+/data/convert_electricity.R
+/data/electricity.*
+/data/electricity_*
+/data/prepared_manifest.json
+/data/m5/long/
+/data/m5/*.parquet
+!/data/m5/data.parquet
+/data/m5/levels_1_9_metadata.csv
+
+# Local test suite
+/tests/

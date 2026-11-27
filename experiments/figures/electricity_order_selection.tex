@@ -1,0 +1,80 @@
+\documentclass[11pt,border=2pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=0.30cm,y=0.75cm,font=\small]
+
+    % Region satisfying the one-SE criterion
+    \fill[blue!7] (0,-0.5) rectangle (8.37,5.5);
+
+    % Vertical grid lines and horizontal axis labels
+    \foreach \v in {50,55,60,65,70,75,80} {
+        \draw[black!10]
+            ({\v-50},-0.5) -- ({\v-50},5.5);
+        \draw ({\v-50},-0.5) -- ({\v-50},-0.6);
+        \node[below] at ({\v-50},-0.6) {\v};
+    }
+
+    % Horizontal guides
+    \foreach \y in {0,...,5} {
+        \draw[black!10] (0,\y) -- (30,\y);
+    }
+
+    % Minimum CRPS
+    \draw[densely dotted,black,thick]
+        (5.68,-0.5) -- (5.68,5.5);
+
+    % One-SE threshold
+    \draw[dashed,blue!70!black,thick]
+        (8.37,-0.5) -- (8.37,5.5);
+
+    % Candidate models
+    \foreach \ord/\score/\y in {
+        {(1,1,0,0)}/57.07/4,
+        {(2,2,0,0)}/55.68/3,
+        {(1,1,1,1)}/69.21/2,
+        {(1,2,1,1)}/68.67/1,
+        {(2,2,1,1)}/67.89/0
+    } {
+        \node[anchor=east] at (-0.8,\y) {$\ord$};
+        \fill[black!65] ({\score-50},\y)
+            circle[radius=2pt];
+        \node[anchor=west] at (31,\y) {\score};
+    }
+
+    % Model selected by the one-SE rule
+    \node[anchor=east,blue!70!black,font=\small\boldmath]
+        at (-0.8,5) {$(0,0,0,0)$};
+    \fill[blue!70!black] (8.17,5)
+        circle[radius=3pt];
+    \node[anchor=west,blue!70!black,font=\small\bfseries]
+        at (31,5) {58.17};
+
+    % Column headings
+    \node[anchor=east] at (-0.8,6) {$(p,q,P,Q)$};
+    \node[anchor=west] at (31,6) {CRPS};
+
+    % Legend above the plotting area
+    \draw[densely dotted,black,thick]
+        (3,6.9) -- (5,6.9);
+    \node[anchor=west] at (5.5,6.9)
+        {Minimum CRPS};
+
+    \draw[dashed,blue!70!black,thick]
+        (17,6.9) -- (19,6.9);
+    \node[anchor=west] at (19.5,6.9)
+        {One-SE threshold};
+
+    % Horizontal axis
+    \draw[black] (0,-0.5) -- (30,-0.5);
+    \node[below] at (15,-1.25)
+        {Mean validation CRPS};
+
+    % Legend below the plotting area
+    \fill[blue!70!black] (6,-2.4)
+        circle[radius=3pt];
+    \node[anchor=west] at (6.7,-2.4)
+        {Model selected by the one-SE rule};
+
+\end{tikzpicture}
+\end{document}
