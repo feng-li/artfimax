@@ -35,6 +35,6 @@ python -m experiments.electricity --workers 4
 python -m experiments.manuscript_figures --forecasts output/electricity/forecasts.csv
 ```
 
-Each of the seven models forecasts 48 half-hours on days 98–113, using the preceding 28 days and the same 32 calendar and trend predictors. `output/electricity/overall_summary.csv` gives Table 3’s RMSSE, CRPS, and 95% coverage. `order_selection.csv` gives the candidate validation scores and one-SE threshold used for Figure 4 (origin 98). Model forecasts and scores at each origin are also saved. The data and predictor-definition tables are descriptive.
+Each of the seven models forecasts 48 half-hours on days 98–113, using the preceding 28 days and the same 32 calendar and trend predictors. `output/electricity/overall_summary.csv` gives Table 3’s RMSSE, CRPS, and 95% coverage. `order_selection.csv` gives the candidate validation scores and one-SE threshold used for Figure 4 (origin 102). Model forecasts and scores at each origin are also saved. The data and predictor-definition tables are descriptive.
 
 The reference runs used Python 3.12, NumPy 2.4.6, SciPy 1.15.3, JAX and jaxlib 0.11.2, StatsForecast 2.1.1, pandas 2.3.3 and Matplotlib 3.10.9. Worker count controls the number of independent evaluations run in parallel.

@@ -2,17 +2,20 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
 \begin{document}
-\begin{tikzpicture}[x=0.30cm,y=0.75cm,font=\small]
+\begin{tikzpicture}[x=0.30cm,y=0.75cm,font=\small,declare function={scorex(\x)=(\x-70)*3/7;}]
+
+    \def\mincrps{81.16}
+    \def\crpscutoff{101.34}
 
     % Region satisfying the one-SE criterion
-    \fill[blue!7] (0,-0.5) rectangle (8.37,5.5);
+    \fill[blue!7] (0,-0.5) rectangle ({scorex(\crpscutoff)},5.5);
 
     % Vertical grid lines and horizontal axis labels
-    \foreach \v in {50,55,60,65,70,75,80} {
+    \foreach \v in {70,80,...,140} {
         \draw[black!10]
-            ({\v-50},-0.5) -- ({\v-50},5.5);
-        \draw ({\v-50},-0.5) -- ({\v-50},-0.6);
-        \node[below] at ({\v-50},-0.6) {\v};
+            ({scorex(\v)},-0.5) -- ({scorex(\v)},5.5);
+        \draw ({scorex(\v)},-0.5) -- ({scorex(\v)},-0.6);
+        \node[below] at ({scorex(\v)},-0.6) {\v};
     }
 
     % Horizontal guides
@@ -22,33 +25,31 @@
 
     % Minimum CRPS
     \draw[densely dotted,black,thick]
-        (5.68,-0.5) -- (5.68,5.5);
+        ({scorex(\mincrps)},-0.5) -- ({scorex(\mincrps)},5.5);
 
     % One-SE threshold
     \draw[dashed,blue!70!black,thick]
-        (8.37,-0.5) -- (8.37,5.5);
+        ({scorex(\crpscutoff)},-0.5) -- ({scorex(\crpscutoff)},5.5);
 
     % Candidate models
-    \foreach \ord/\score/\y in {
-        {(1,1,0,0)}/57.07/4,
-        {(2,2,0,0)}/55.68/3,
-        {(1,1,1,1)}/69.21/2,
-        {(1,2,1,1)}/68.67/1,
-        {(2,2,1,1)}/67.89/0
+    \foreach \ord/\score/\y/\chosen in {
+        {(0,0,0,0)}/107.38/5/0,
+        {(1,1,0,0)}/101.87/4/0,
+        {(2,2,0,0)}/98.04/3/1,
+        {(1,1,1,1)}/135.73/2/0,
+        {(2,1,1,1)}/81.16/1/0,
+        {(2,2,1,1)}/126.34/0/0
     } {
-        \node[anchor=east] at (-0.8,\y) {$\ord$};
-        \fill[black!65] ({\score-50},\y)
-            circle[radius=2pt];
-        \node[anchor=west] at (31,\y) {\score};
+        \ifnum\chosen=1\relax
+            \tikzset{rowlabel/.style={text=blue!70!black,font=\small\bfseries\boldmath}}
+            \fill[blue!70!black] ({scorex(\score)},\y) circle[radius=3pt];
+        \else
+            \tikzset{rowlabel/.style={}}
+            \fill[black!65] ({scorex(\score)},\y) circle[radius=2pt];
+        \fi
+        \node[anchor=east,rowlabel] at (-0.8,\y) {$\ord$};
+        \node[anchor=west,rowlabel] at (31,\y) {\score};
     }
-
-    % Model selected by the one-SE rule
-    \node[anchor=east,blue!70!black,font=\small\boldmath]
-        at (-0.8,5) {$(0,0,0,0)$};
-    \fill[blue!70!black] (8.17,5)
-        circle[radius=3pt];
-    \node[anchor=west,blue!70!black,font=\small\bfseries]
-        at (31,5) {58.17};
 
     % Column headings
     \node[anchor=east] at (-0.8,6) {$(p,q,P,Q)$};
